@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tanha | A Heartfelt Message</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f9e27e;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #0a0002;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: white;
+        }
+
+        /* 2026 Love Theme Background */
+        .love-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #3d0a14 0%, #0a0002 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            font-size: 2rem;
+            pointer-events: none;
+            animation: float 15s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Golden Borders & Shimmer */
+        .gold-container {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), inset 0 0 15px rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .gold-container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent, var(--gold-light), transparent);
+            z-index: -1;
+            border-radius: inherit;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold-light);
+            text-shadow: 0 0 10px rgba(249, 226, 126, 0.5);
+        }
+
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .page.active { display: flex; animation: fadeIn 1s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .btn-action {
+            background: linear-gradient(to right, #d4af37, #f9e27e);
+            color: black;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: flowerFall 6s linear infinite;
+        }
+
+        @keyframes flowerFall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="love-bg" id="loveBg"></div>
+
+    <section id="page1" class="page active">
+        <h2 class="text-gold uppercase tracking-[0.4em] mb-6 opacity-60">A message for someone special</h2>
+        <h1 class="text-6xl md:text-8xl mb-8">Hello, <span class="signature">Tanha</span> 🌸</h1>
+        <p class="text-gray-400 max-w-md mx-auto leading-relaxed mb-10">
+            I know we talk every day, and I treasure our bond more than words can say. But there's something I've been carrying in my heart...
+        </p>
+        <button onclick="nextPage(2)" class="btn-action">Enter My Heart</button>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="gold-container p-10 md:p-16 rounded-[2rem] max-w-2xl">
+            <h2 class="text-3xl italic font-serif mb-8 text-yellow-100 italic">Beyond the Labels... 💖</h2>
+            <p class="text-xl text-gray-200 leading-loose italic mb-8">
+                "They say feelings are simple, but ours are complex. You see me as a brother, and I respect that deeply. But my heart hasn't learned how to follow those rules yet."
+            </p>
+            <button onclick="nextPage(3)" class="text-yellow-400 hover:text-white transition uppercase tracking-widest text-sm font-bold">The Truth &rarr;</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="gold-container p-12 rounded-[3rem] text-center">
+            <div class="text-6xl mb-6">🌹</div>
+            <h1 class="text-4xl md:text-5xl signature mb-6">Tanha,</h1>
+            <p class="text-xl text-gray-300 max-w-md mx-auto mb-10">
+                I don't want to lose our friendship, but I'd be lying if I didn't say I want to be the one who holds your hand, not just as a brother, but as your person.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <button onclick="celebrate()" class="btn-action">Give me A Chance? ❤️</button>
+                <button id="noBtn" onmouseover="moveNo(this)" class="px-8 py-3 rounded-full border border-gray-500 text-gray-500 text-sm">Stay as Brothers 💔</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page4" class="page">
+        <h1 class="signature text-8xl mb-6">Thank You.</h1>
+        <p class="text-xl tracking-widest text-gray-400">I'll be waiting for your text, Tanha. 🕊️</p>
+        <div class="mt-10 text-yellow-500 font-bold">— Osru</div>
+    </section>
+
+    <script>
+        // Create Floating Hearts for Love Theme
+        const bg = document.getElementById('loveBg');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(heart);
+        }
+
+        // Create Falling Flowers/Emojis
+        const flowers = ['🌸', '🌹', '✨', '💖', '🌷'];
+        function createFlower() {
+            const f = document.createElement('div');
+            f.className = 'flower';
+            f.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            f.style.opacity = Math.random();
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 6000);
+        }
+        setInterval(createFlower, 400);
+
+        // Navigation logic
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        // No Button Logic
+        function moveNo(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Celebrate Logic
+        function celebrate() {
+            confetti({
+                particleCount: 250,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#d4af37', '#ff4d6d', '#ffffff']
+            });
+            setTimeout(() => nextPage(4), 1500);
+        }
+    </script>
+</body>
+</html>
